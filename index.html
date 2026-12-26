@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QASR DEVELOPMENT — Turon Residence | Toshkent</title>
+  <meta name="description" content="O'zbekistondagi premium turar-joy majmuasi. 3D-maket, kvartiralar narxi, 0% bo'lib to'lash kalkulyatori va rasmiy sotuv bo'limi." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0E14',
+            slateDark: '#121721',
+            gold: '#D4AF37',
+            champagne: '#C9A86A',
+            mutedText: '#A0AAB8',
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            display: ['Montserrat', 'Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styl.css" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Three.js & OrbitControls (UMD for reliable local & server execution) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body class="bg-[#0B0E14] text-white selection:bg-[#D4AF37] selection:text-[#0B0E14]">
+
+  <!-- ================= 1. HEADER ================= -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3 px-3 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-2 sm:gap-3 group shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#D4AF37]/20 to-[#121721] border border-[#D4AF37]/40 flex items-center justify-center group-hover:border-[#D4AF37] transition-colors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 21V9L9 4V21" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 21V2L15 6V21" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 21V11L21 7V21" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 21H22" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-display font-bold text-sm sm:text-lg tracking-wider text-white leading-none">QASR</div>
+          <div class="text-[9px] sm:text-[10px] tracking-[0.22em] sm:tracking-[0.26em] text-[#D4AF37] font-semibold mt-0.5">DEVELOPMENT</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium text-[#A0AAB8] whitespace-nowrap">
+        <a href="#hero" class="hover:text-[#D4AF37] transition-colors whitespace-nowrap" data-i18n="nav_3d">3D-maket</a>
+        <a href="#catalog" class="hover:text-[#D4AF37] transition-colors whitespace-nowrap" data-i18n="nav_apartments">Kvartiralar va narxlar</a>
+        <a href="#calculator" class="hover:text-[#D4AF37] transition-colors whitespace-nowrap" data-i18n="nav_calculator">Kalkulyator</a>
+        <a href="#developer" class="hover:text-[#D4AF37] transition-colors whitespace-nowrap" data-i18n="nav_developer">Quruvchi haqida</a>
+        <a href="#sales" class="hover:text-[#D4AF37] transition-colors whitespace-nowrap" data-i18n="nav_sales">Sotuv bo'limi</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <!-- Language Switcher [UZ | RU | EN] -->
+        <div class="flex items-center bg-[#121721]/90 border border-white/10 rounded-full p-0.5 text-[11px] sm:text-xs font-bold">
+          <button id="lang-uz" onclick="setLanguage('uz')" class="px-2 sm:px-2.5 py-1 rounded-full transition-all bg-[#D4AF37] text-[#0B0E14]">UZ</button>
+          <button id="lang-ru" onclick="setLanguage('ru')" class="px-2 sm:px-2.5 py-1 rounded-full transition-all text-[#A0AAB8] hover:text-white">RU</button>
+          <button id="lang-en" onclick="setLanguage('en')" class="px-2 sm:px-2.5 py-1 rounded-full transition-all text-[#A0AAB8] hover:text-white">EN</button>
+        </div>
+
+        <!-- Phone -->
+        <a href="tel:+998337261057" class="hidden xl:flex items-center gap-2 text-sm font-semibold text-white hover:text-[#D4AF37] transition-colors tabular-nums drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
+          <i data-lucide="phone-call" class="w-4 h-4 text-[#D4AF37]"></i>
+          +998 33 726 10 57
+        </a>
+
+        <!-- Callback CTA -->
+        <button onclick="openCallbackModal()" class="btn-gold px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+          <i data-lucide="phone" class="w-3.5 h-3.5 shrink-0"></i>
+          <span class="hidden sm:inline" data-i18n="btn_callback">Qo'ng'iroq buyurtma qilish</span>
+          <span class="hidden min-[380px]:inline sm:hidden" data-i18n="btn_callback_short">Aloqa</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-white" aria-label="Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden mt-3 glass-card rounded-2xl p-4 space-y-3">
+      <a href="#hero" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/5 text-sm font-medium" data-i18n="nav_3d">3D-maket</a>
+      <a href="#catalog" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/5 text-sm font-medium" data-i18n="nav_apartments">Kvartiralar va narxlar</a>
+      <a href="#calculator" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/5 text-sm font-medium" data-i18n="nav_calculator">Kalkulyator</a>
+      <a href="#developer" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/5 text-sm font-medium" data-i18n="nav_developer">Quruvchi haqida</a>
+      <a href="#sales" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/5 text-sm font-medium" data-i18n="nav_sales">Sotuv bo'limi</a>
+      <div class="pt-2 border-t border-white/10 flex items-center justify-between">
+        <a href="tel:+998337261057" class="text-sm font-semibold text-[#D4AF37] tabular-nums">+998 33 726 10 57</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 2. HERO + INTERACTIVE 3D MODEL ================= -->
+  <section id="hero" class="relative min-h-[100svh] w-full overflow-hidden flex flex-col justify-between pt-20 pb-6">
+    <!-- Three.js Canvas Container -->
+    <div id="three-container" class="absolute inset-0 w-full h-full z-0 cursor-grab active:cursor-grabbing"></div>
+
+    <!-- Subtle Gradient Overlays for Readability (seamless with page gradient) -->
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#162447]/65 via-[#162447]/20 to-transparent z-10"></div>
+
+    <!-- Interactive 3D Pins Overlay -->
+    <div id="pins-layer" class="pointer-events-none absolute inset-0 z-20 overflow-hidden"></div>
+
+    <!-- Top-Right 3D Controls (Lighting & Camera) -->
+    <div class="relative z-30 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-4 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
+      <div class="inline-flex items-center gap-2 glass-panel px-3.5 py-1.5 rounded-full text-xs text-[#A0AAB8] pointer-events-auto">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span data-i18n="hero_badge">Toshkent, Amir Temur shoh ko'chasi • Biznes-klass</span>
+      </div>
+
+      <!-- Lighting & Zoom Controls -->
+      <div class="flex flex-wrap items-center gap-2 pointer-events-auto">
+        <!-- Day / Sunset / Night Switcher -->
+        <div class="glass-panel rounded-full p-1 flex items-center gap-1 text-xs font-semibold">
+          <button onclick="setLightingMode('day')" id="light-day" class="px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-all text-[#A0AAB8] hover:text-white">
+            <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+            <span data-i18n="mode_day">Kun</span>
+          </button>
+          <button onclick="setLightingMode('sunset')" id="light-sunset" class="px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-all bg-[#D4AF37] text-[#0B0E14]">
+            <i data-lucide="sunset" class="w-3.5 h-3.5"></i>
+            <span data-i18n="mode_sunset">Quyosh botishi</span>
+          </button>
+          <button onclick="setLightingMode('night')" id="light-night" class="px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-all text-[#A0AAB8] hover:text-white">
+            <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+            <span data-i18n="mode_night">Tun</span>
+          </button>
+        </div>
+
+        <!-- Zoom & Auto-rotate -->
+        <div class="glass-panel rounded-full p-1 flex items-center gap-1">
+          <button onclick="zoom3D(-1)" class="p-1.5 rounded-full hover:bg-white/10 text-white" title="Zoom In">
+            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+          </button>
+          <button onclick="zoom3D(1)" class="p-1.5 rounded-full hover:bg-white/10 text-white" title="Zoom Out">
+            <i data-lucide="zoom-out" class="w-4 h-4"></i>
+          </button>
+          <button onclick="toggleAutoTour()" id="btn-autotour" class="px-2.5 py-1 rounded-full hover:bg-white/10 text-xs font-medium text-[#D4AF37] flex items-center gap-1">
+            <i data-lucide="rotate-3d" class="w-3.5 h-3.5"></i>
+            <span>360°</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Main Content (Left Aligned) -->
+    <div class="relative z-30 max-w-7xl w-full mx-auto px-4 sm:px-8 my-auto py-8 pointer-events-none">
+      <div class="max-w-xl pointer-events-auto">
+        <p class="text-[#D4AF37] font-semibold tracking-[0.22em] text-xs sm:text-sm uppercase mb-3" data-i18n="hero_subtitle">
+          TURON RESIDENCE BY QASR DEVELOPMENT
+        </p>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] leading-[1.12] tracking-tight text-white mb-5" data-i18n="hero_title">
+          Zamonaviy hayot tarzi — barchasi siz uchun
+        </h1>
+        <p class="text-[#A0AAB8] text-sm sm:text-base leading-relaxed mb-7 max-w-lg" data-i18n="hero_desc">
+          3D-maketni aylantiring, quyosh botishi va tungi yoritishni sinab ko'ring hamda o'zingizga mos korpus va qavatni tanlang.
+        </p>
+
+        <!-- Dual CTAs -->
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a href="#catalog" class="btn-gold px-7 py-3.5 rounded-xl text-sm sm:text-base inline-flex items-center gap-2">
+            <span data-i18n="cta_prices">Narxlarni bilish</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <button onclick="start3DTourFocus()" class="btn-outline-gold px-6 py-3.5 rounded-xl text-sm sm:text-base inline-flex items-center gap-2">
+            <i data-lucide="compass" class="w-4 h-4 text-[#D4AF37]"></i>
+            <span data-i18n="cta_tour">3D-turni ko'rish</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Selected 3D Building Pin Popup Card -->
+      <div id="pin-info-card" class="hidden mt-6 max-w-sm glass-card rounded-2xl p-4 border-[#D4AF37]/40 pointer-events-auto">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span id="pin-block-badge" class="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">BLOK A</span>
+            <h3 id="pin-block-title" class="text-lg font-bold text-white mt-0.5">A Korpusi — 16 qavat</h3>
+          </div>
+          <button onclick="closePinInfo()" class="p-1 rounded-lg hover:bg-white/10 text-[#A0AAB8]">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-3 my-3 text-xs">
+          <div class="bg-white/5 rounded-xl p-2.5">
+            <div class="text-[#A0AAB8]" data-i18n="pin_deadline_label">Topshirish muddati</div>
+            <div id="pin-block-deadline" class="text-white font-semibold mt-0.5">IV kv. 2027</div>
+          </div>
+          <div class="bg-white/5 rounded-xl p-2.5">
+            <div class="text-[#A0AAB8]" data-i18n="pin_minprice_label">Minimal narx</div>
+            <div id="pin-block-price" class="text-[#D4AF37] font-bold mt-0.5 tabular-nums">10 500 000 so'm/m²</div>
+          </div>
+        </div>
+        <button id="pin-filter-btn" class="w-full btn-gold py-2 rounded-xl text-xs font-bold" data-i18n="pin_show_apts">
+          Ushbu blokdagi kvartiralarni ko'rish
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Stats Panel -->
+    <div class="relative z-30 max-w-7xl w-full mx-auto px-4 sm:px-8">
+      <div class="glass-card rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+        <div class="flex items-center gap-3.5 sm:pr-4">
+          <div class="w-11 h-11 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
+            <i data-lucide="badge-dollar-sign" class="w-5 h-5 text-[#D4AF37]"></i>
+          </div>
+          <div>
+            <div class="text-xs text-[#A0AAB8]" data-i18n="stat1_label">Boshlang'ich narx</div>
+            <div class="text-base sm:text-lg font-bold text-white tabular-nums" data-i18n="stat1_val">10 500 000 so'm / m² dan</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5 pt-3 sm:pt-0 sm:px-4">
+          <div class="w-11 h-11 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
+            <i data-lucide="percent" class="w-5 h-5 text-[#D4AF37]"></i>
+          </div>
+          <div>
+            <div class="text-xs text-[#A0AAB8]" data-i18n="stat2_label">Foizsiz muddatli to'lov</div>
+            <div class="text-base sm:text-lg font-bold text-white tabular-nums" data-i18n="stat2_val">0% bo'lib to'lash 36 oygacha</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5 pt-3 sm:pt-0 sm:pl-4">
+          <div class="w-11 h-11 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
+            <i data-lucide="calendar-check" class="w-5 h-5 text-[#D4AF37]"></i>
+          </div>
+          <div>
+            <div class="text-xs text-[#A0AAB8]" data-i18n="stat3_label">Foydalanishga topshirish</div>
+            <div class="text-base sm:text-lg font-bold text-white tabular-nums" data-i18n="stat3_val">Topshirish: 2027-yil</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. INTERACTIVE APARTMENT CATALOG ================= -->
+  <section id="catalog" class="py-20 sm:py-24 px-4 sm:px-8 bg-gradient-to-b from-[#162447]/45 via-[#233B6E]/35 to-[#3B2D66]/45 bg-arch-grid">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <span class="text-[#D4AF37] text-xs font-bold tracking-[0.22em] uppercase" data-i18n="cat_eyebrow">NECHPULDAN SOTILISHI</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2" data-i18n="cat_title">
+            Kvartiralar katalogi va narxlar
+          </h2>
+          <p class="text-[#A0AAB8] text-sm sm:text-base mt-2 max-w-2xl" data-i18n="cat_subtitle">
+            O'zingizga mos xonalar soni, maydon va byudjetni tanlang — tizim mos keluvchi xonadonlarni bir zumda saralab beradi.
+          </p>
+        </div>
+
+        <!-- Currency Switcher UZS / USD -->
+        <div class="flex items-center gap-3 self-start md:self-auto">
+          <span class="text-xs text-[#A0AAB8]" data-i18n="currency_label">Valyuta:</span>
+          <div class="glass-card rounded-xl p-1 flex items-center gap-1 text-xs font-bold">
+            <button id="curr-uzs" onclick="setCurrency('UZS')" class="px-3.5 py-1.5 rounded-lg bg-[#D4AF37] text-[#0B0E14] transition-all">UZS (so'm)</button>
+            <button id="curr-usd" onclick="setCurrency('USD')" class="px-3.5 py-1.5 rounded-lg text-[#A0AAB8] hover:text-white transition-all">USD ($)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smart Filter Panel -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7 mb-10 reveal">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+          <!-- Rooms -->
+          <div>
+            <label class="block text-xs font-semibold text-[#A0AAB8] uppercase tracking-wider mb-2.5" data-i18n="filter_rooms">Xonalar soni</label>
+            <div class="flex flex-wrap gap-1.5" id="filter-rooms-group">
+              <button data-room="all" class="room-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#D4AF37] text-[#0B0E14]" data-i18n="filter_all">Barchasi</button>
+              <button data-room="0" class="room-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-[#A0AAB8] hover:text-white" data-i18n="room_studio">Studiya</button>
+              <button data-room="1" class="room-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-[#A0AAB8] hover:text-white">1</button>
+              <button data-room="2" class="room-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-[#A0AAB8] hover:text-white">2</button>
+              <button data-room="3" class="room-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-[#A0AAB8] hover:text-white">3</button>
+              <button data-room="4" class="room-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-[#A0AAB8] hover:text-white">4+</button>
+            </div>
+          </div>
+
+          <!-- Block -->
+          <div>
+            <label class="block text-xs font-semibold text-[#A0AAB8] uppercase tracking-wider mb-2.5" data-i18n="filter_block">Blok / Korpus</label>
+            <div class="flex flex-wrap gap-1.5" id="filter-block-group">
+              <button data-block="all" class="block-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#D4AF37] text-[#0B0E14]" data-i18n="filter_all">Barchasi</button>
+              <button data-block="A" class="block-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-[#A0AAB8] hover:text-white">A</button>
+              <button data-block="B" class="block-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-[#A0AAB8] hover:text-white">B</button>
+              <button data-block="V" class="block-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-[#A0AAB8] hover:text-white">V</button>
+            </div>
+          </div>
+
+          <!-- Area Slider -->
+          <div>
+            <div class="flex justify-between text-xs mb-2.5">
+              <span class="font-semibold text-[#A0AAB8] uppercase tracking-wider" data-i18n="filter_area">Maydon (gacha)</span>
+              <span id="area-val-display" class="font-bold text-[#D4AF37] tabular-nums">145 m²</span>
+            </div>
+            <input type="range" id="filter-area" min="32" max="145" value="145" class="gold-slider" />
+            <div class="flex justify-between text-[11px] text-[#A0AAB8] mt-1 tabular-nums">
+              <span>32 m²</span>
+              <span>145 m²</span>
+            </div>
+          </div>
+
+          <!-- Budget Slider -->
+          <div>
+            <div class="flex justify-between text-xs mb-2.5">
+              <span class="font-semibold text-[#A0AAB8] uppercase tracking-wider" data-i18n="filter_budget">Byudjet (gacha)</span>
+              <span id="budget-val-display" class="font-bold text-[#D4AF37] tabular-nums">2.2 mlrd</span>
+            </div>
+            <input type="range" id="filter-budget" min="400" max="2500" step="25" value="2500" class="gold-slider" />
+            <div class="flex justify-between text-[11px] text-[#A0AAB8] mt-1 tabular-nums">
+              <span id="budget-min-label">400 mln</span>
+              <span id="budget-max-label">2.5 mlrd</span>
+            </div>
+          </div>
+
+          <!-- Floor Selector -->
+          <div>
+            <div class="flex justify-between text-xs mb-2.5">
+              <span class="font-semibold text-[#A0AAB8] uppercase tracking-wider" data-i18n="filter_floor">Qavat</span>
+              <span id="floor-val-display" class="font-bold text-[#D4AF37] tabular-nums" data-i18n="filter_all">Barchasi</span>
+            </div>
+            <select id="filter-floor" class="w-full bg-[#121721] border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-[#D4AF37] outline-none">
+              <option value="all" data-i18n="filter_all_floors">1 — 16 qavat (barchasi)</option>
+              <option value="1-5">1 — 5</option>
+              <option value="6-10">6 — 10</option>
+              <option value="11-16">11 — 16</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Results bar -->
+        <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="text-[#A0AAB8]">
+            <span data-i18n="found_count_label">Topilgan xonadonlar:</span>
+            <span id="apartments-count" class="text-white font-bold ml-1 tabular-nums">8</span>
+          </div>
+          <button onclick="resetFilters()" class="text-[#D4AF37] hover:underline flex items-center gap-1.5 font-semibold">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span data-i18n="btn_reset_filters">Filtrlarni tozalash</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Apartments Grid -->
+      <div id="apartments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. INSTALLMENT & MORTGAGE CALCULATOR ================= -->
+  <section id="calculator" class="py-20 sm:py-24 px-4 sm:px-8 bg-gradient-to-br from-[#233B6E]/45 via-[#3B2D66]/40 to-[#4D382B]/45 border-y border-[#D4AF37]/25">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-[#D4AF37] text-xs font-bold tracking-[0.22em] uppercase" data-i18n="calc_eyebrow">QULAY MOLIYAVIY YECHIM</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2" data-i18n="calc_title">
+          Bo'lib to'lash va ipoteka kalkulyatori
+        </h2>
+        <p class="text-[#A0AAB8] text-sm sm:text-base mt-2" data-i18n="calc_subtitle">
+          Boshlang'ich to'lov va muddatni tanlang — oylik to'lov miqdorini aniq hisoblab ko'ring.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
+        <!-- Left Sliders -->
+        <div class="lg:col-span-7 space-y-7">
+          <!-- Price -->
+          <div>
+            <div class="flex justify-between items-center mb-2.5">
+              <label class="text-sm font-medium text-[#A0AAB8]" data-i18n="calc_price_label">Kvartira narxi</label>
+              <span id="calc-price-display" class="text-xl font-bold text-white tabular-nums">850 000 000 so'm</span>
+            </div>
+            <input type="range" id="calc-price" min="400000000" max="2500000000" step="10000000" value="850000000" class="gold-slider" />
+            <div class="flex justify-between text-xs text-[#A0AAB8] mt-1.5 tabular-nums">
+              <span id="calc-price-min">400 mln</span>
+              <span id="calc-price-max">2.5 mlrd</span>
+            </div>
+          </div>
+
+          <!-- Down Payment -->
+          <div>
+            <div class="flex justify-between items-center mb-2.5">
+              <label class="text-sm font-medium text-[#A0AAB8]" data-i18n="calc_down_label">Boshlang'ich to'lov</label>
+              <div class="text-right">
+                <span id="calc-down-pct" class="text-xl font-bold text-[#D4AF37] tabular-nums">30%</span>
+                <span id="calc-down-amount" class="text-xs text-[#A0AAB8] ml-2 tabular-nums">(255 000 000 so'm)</span>
+              </div>
+            </div>
+            <input type="range" id="calc-down" min="15" max="70" step="5" value="30" class="gold-slider" />
+            <div class="flex justify-between text-xs text-[#A0AAB8] mt-1.5 tabular-nums">
+              <span>15%</span>
+              <span>70%</span>
+            </div>
+          </div>
+
+          <!-- Term -->
+          <div>
+            <div class="flex justify-between items-center mb-2.5">
+              <label class="text-sm font-medium text-[#A0AAB8]" data-i18n="calc_term_label">To'lov muddati</label>
+              <span id="calc-term-display" class="text-xl font-bold text-white tabular-nums">36 oy</span>
+            </div>
+            <input type="range" id="calc-term" min="12" max="48" step="6" value="36" class="gold-slider" />
+            <div class="flex justify-between text-xs text-[#A0AAB8] mt-1.5 tabular-nums">
+              <span data-i18n="calc_term_min">12 oy</span>
+              <span class="text-emerald-400 font-medium" data-i18n="calc_zero_note">36 oygacha 0% ustama</span>
+              <span data-i18n="calc_term_max">48 oy</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Chart & Summary -->
+        <div class="lg:col-span-5 bg-[#0B0E14]/80 border border-white/10 rounded-2xl p-6 flex flex-col items-center text-center">
+          <!-- SVG Donut Chart -->
+          <div class="relative w-44 h-44 mb-5">
+            <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12" />
+              <circle id="calc-donut-down" cx="60" cy="60" r="48" fill="none" stroke="#D4AF37" stroke-width="12" stroke-linecap="round" stroke-dasharray="90.47 301.59" class="donut-segment" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="text-[11px] uppercase tracking-wider text-[#A0AAB8]" data-i18n="calc_monthly_label">Oylik to'lov</span>
+              <span id="calc-monthly-val" class="text-lg font-extrabold text-[#D4AF37] tabular-nums mt-0.5">16.5 mln</span>
+              <span id="calc-rate-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-bold mt-1">0%</span>
+            </div>
+          </div>
+
+          <div class="w-full space-y-2.5 text-xs mb-6">
+            <div class="flex justify-between items-center py-2 border-b border-white/10">
+              <span class="flex items-center gap-2 text-[#A0AAB8]">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#D4AF37]"></span>
+                <span data-i18n="calc_summary_down">Boshlang'ich to'lov:</span>
+              </span>
+              <span id="calc-summary-down-val" class="font-bold text-white tabular-nums">255 000 000 so'm</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-white/10">
+              <span class="flex items-center gap-2 text-[#A0AAB8]">
+                <span class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
+                <span data-i18n="calc_summary_rem">Qoldiq summa:</span>
+              </span>
+              <span id="calc-summary-rem-val" class="font-bold text-white tabular-nums">595 000 000 so'm</span>
+            </div>
+          </div>
+
+          <button onclick="openScheduleModal()" class="w-full btn-gold py-3.5 px-5 rounded-xl text-sm flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span data-i18n="calc_cta_tg">Telegramda shaxsiy to'lov jadvalini olish</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. ABOUT DEVELOPER ("KIM QURADI") ================= -->
+  <section id="developer" class="py-20 sm:py-24 px-4 sm:px-8 bg-gradient-to-b from-[#1B2C4E]/45 via-[#293B68]/35 to-[#3B2D66]/45">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-12 reveal">
+        <span class="text-[#D4AF37] text-xs font-bold tracking-[0.22em] uppercase" data-i18n="dev_eyebrow">KIM QURADI</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2" data-i18n="dev_title">
+          Ishonchli quruvchi va zamonaviy texnologiyalar
+        </h2>
+      </div>
+
+      <!-- Counters -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-14 reveal">
+        <div class="glass-card rounded-2xl p-6 text-center hover-lift">
+          <div class="text-3xl sm:text-4xl font-extrabold text-gold-gradient tabular-nums counter-num" data-target="12" data-suffix="+">0</div>
+          <div class="text-xs sm:text-sm text-[#A0AAB8] mt-2" data-i18n="dev_stat1">yil bozorda</div>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center hover-lift">
+          <div class="text-3xl sm:text-4xl font-extrabold text-gold-gradient tabular-nums counter-num" data-target="14" data-suffix="">0</div>
+          <div class="text-xs sm:text-sm text-[#A0AAB8] mt-2" data-i18n="dev_stat2">topshirilgan majmua</div>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center hover-lift">
+          <div class="text-3xl sm:text-4xl font-extrabold text-gold-gradient tabular-nums counter-num" data-target="4800" data-suffix="+">0</div>
+          <div class="text-xs sm:text-sm text-[#A0AAB8] mt-2" data-i18n="dev_stat3">baxtli oilalar</div>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center hover-lift">
+          <div class="text-3xl sm:text-4xl font-extrabold text-gold-gradient tabular-nums counter-num" data-target="100" data-suffix="%">0</div>
+          <div class="text-xs sm:text-sm text-[#A0AAB8] mt-2" data-i18n="dev_stat4">muddatga rioya</div>
+        </div>
+      </div>
+
+      <!-- Construction Tech ("Kim quradi va nimadan") -->
+      <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-6 reveal" data-i18n="tech_title">Kim quradi va nimadan?</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16 reveal">
+        <div class="glass-card rounded-2xl p-5 hover-lift">
+          <div class="w-11 h-11 rounded-xl bg-[#D4AF37]/15 flex items-center justify-center mb-4">
+            <i data-lucide="shield-check" class="w-5 h-5 text-[#D4AF37]"></i>
+          </div>
+          <h4 class="font-bold text-white mb-1.5" data-i18n="tech1_t">9 ballik seysmik chidamlilik</h4>
+          <p class="text-xs text-[#A0AAB8] leading-relaxed" data-i18n="tech1_d">M450 markali yuqori mustahkamlikdagi monolit-karkas konstruksiya va chuqur qoziqli poydevor.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 hover-lift">
+          <div class="w-11 h-11 rounded-xl bg-[#D4AF37]/15 flex items-center justify-center mb-4">
+            <i data-lucide="thermometer-sun" class="w-5 h-5 text-[#D4AF37]"></i>
+          </div>
+          <h4 class="font-bold text-white mb-1.5" data-i18n="tech2_t">Energiya tejovchi fasad</h4>
+          <p class="text-xs text-[#A0AAB8] leading-relaxed" data-i18n="tech2_d">Ventilyatsiyali keramik granit fasad va bazalt issiqlik izolatsiyasi qishda issiq, yozda salqin saqlaydi.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 hover-lift">
+          <div class="w-11 h-11 rounded-xl bg-[#D4AF37]/15 flex items-center justify-center mb-4">
+            <i data-lucide="volume-x" class="w-5 h-5 text-[#D4AF37]"></i>
+          </div>
+          <h4 class="font-bold text-white mb-1.5" data-i18n="tech3_t">Yuqori shovqin izolatsiyasi</h4>
+          <p class="text-xs text-[#A0AAB8] leading-relaxed" data-i18n="tech3_d">Ikki kamerali nemis panoramik oynalari va akustik qavatlararo qoplama mutlaq sokinlikni ta'minlaydi.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 hover-lift">
+          <div class="w-11 h-11 rounded-xl bg-[#D4AF37]/15 flex items-center justify-center mb-4">
+            <i data-lucide="arrow-up-down" class="w-5 h-5 text-[#D4AF37]"></i>
+          </div>
+          <h4 class="font-bold text-white mb-1.5" data-i18n="tech4_t">Tezyurar shovqinsiz liftlar</h4>
+          <p class="text-xs text-[#A0AAB8] leading-relaxed" data-i18n="tech4_d">Har bir pod'ezdda KONE / Otis yuk va yo'lovchi liftlari (yerosti avtoturargohgacha tushadi).</p>
+        </div>
+      </div>
+
+      <!-- Construction Progress & Documents Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
+        <!-- Progress -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h3 class="font-display font-bold text-xl text-white" data-i18n="prog_title">Qurilish jarayoni</h3>
+              <p class="text-xs text-[#A0AAB8] mt-1" data-i18n="prog_sub">2026-yil Dekabr holatiga ko'ra</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold" data-i18n="prog_live">Jadval asosida</span>
+          </div>
+
+          <div class="space-y-4 mb-6">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span data-i18n="prog_s1">Kotlovan va poydevor ishlari</span>
+                <span class="text-[#D4AF37] tabular-nums">100%</span>
+              </div>
+              <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span data-i18n="prog_s2">Monolit karkas (A, B, V bloklar)</span>
+                <span class="text-[#D4AF37] tabular-nums">85%</span>
+              </div>
+              <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] rounded-full" style="width: 85%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span data-i18n="prog_s3">Fasad va oyna o'rnatish</span>
+                <span class="text-[#D4AF37] tabular-nums">40%</span>
+              </div>
+              <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] rounded-full" style="width: 40%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Site visual cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-xl overflow-hidden border border-white/10 bg-[#121721] p-3">
+              <div class="h-16 rounded-lg bg-gradient-to-br from-[#1C2433] to-[#0B0E14] flex items-center justify-center mb-2">
+                <i data-lucide="hard-hat" class="w-6 h-6 text-[#D4AF37]"></i>
+              </div>
+              <div class="text-[11px] font-semibold text-white" data-i18n="prog_c1">Oktabr 2026</div>
+              <div class="text-[10px] text-[#A0AAB8]" data-i18n="prog_c1_d">12-qavat yakunlandi</div>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-white/10 bg-[#121721] p-3">
+              <div class="h-16 rounded-lg bg-gradient-to-br from-[#1C2433] to-[#0B0E14] flex items-center justify-center mb-2">
+                <i data-lucide="building-2" class="w-6 h-6 text-[#D4AF37]"></i>
+              </div>
+              <div class="text-[11px] font-semibold text-white" data-i18n="prog_c2">Noyabr 2026</div>
+              <div class="text-[10px] text-[#A0AAB8]" data-i18n="prog_c2_d">A blok tomi yopildi</div>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-white/10 bg-[#121721] p-3">
+              <div class="h-16 rounded-lg bg-gradient-to-br from-[#1C2433] to-[#0B0E14] flex items-center justify-center mb-2">
+                <i data-lucide="sparkles" class="w-6 h-6 text-[#D4AF37]"></i>
+              </div>
+              <div class="text-[11px] font-semibold text-white" data-i18n="prog_c3">Dekabr 2026</div>
+              <div class="text-[10px] text-[#A0AAB8]" data-i18n="prog_c3_d">Fasad qoplamasi</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Documents & Licenses -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display font-bold text-xl text-white mb-2" data-i18n="docs_title">Hujjatlar va litsenziyalar</h3>
+            <p class="text-xs text-[#A0AAB8] mb-5" data-i18n="docs_sub">Barcha ruxsatnomalar O'zbekiston Respublikasi qonunchiligiga muvofiq rasmiylashtirilgan.</p>
+
+            <div class="space-y-3">
+              <button onclick="openDocModal('permit')" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-left">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="file-check-2" class="w-5 h-5 text-[#D4AF37] shrink-0"></i>
+                  <div>
+                    <div class="text-sm font-semibold text-white" data-i18n="doc1_t">Qurilishga rasmiy ruxsatnoma</div>
+                    <div class="text-[11px] text-[#A0AAB8]">№ 04-8821/25 • Toshkent sh.</div>
+                  </div>
+                </div>
+                <i data-lucide="eye" class="w-4 h-4 text-[#D4AF37]"></i>
+              </button>
+
+              <button onclick="openDocModal('quality')" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-left">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="award" class="w-5 h-5 text-[#D4AF37] shrink-0"></i>
+                  <div>
+                    <div class="text-sm font-semibold text-white" data-i18n="doc2_t">Materiallar sifat sertifikati</div>
+                    <div class="text-[11px] text-[#A0AAB8]">ISO 9001 • GOST / O'zDSt</div>
+                  </div>
+                </div>
+                <i data-lucide="eye" class="w-4 h-4 text-[#D4AF37]"></i>
+              </button>
+
+              <button onclick="openDocModal('cadastre')" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-left">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="landmark" class="w-5 h-5 text-[#D4AF37] shrink-0"></i>
+                  <div>
+                    <div class="text-sm font-semibold text-white" data-i18n="doc3_t">Yer uchastkasi kadastr hujjati</div>
+                    <div class="text-[11px] text-[#A0AAB8]">ID: 10:04:02:01:0048</div>
+                  </div>
+                </div>
+                <i data-lucide="eye" class="w-4 h-4 text-[#D4AF37]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. INFRASTRUCTURE BENTO GRID ================= -->
+  <section id="infrastructure" class="py-20 sm:py-24 px-4 sm:px-8 bg-gradient-to-tr from-[#233B6E]/45 via-[#3B2D66]/40 to-[#4D382B]/45 border-y border-[#D4AF37]/25">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-[#D4AF37] text-xs font-bold tracking-[0.22em] uppercase" data-i18n="infra_eyebrow">INFRATUZILMA</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2" data-i18n="infra_title">
+          Majmua afzalliklari va qulayliklar
+        </h2>
+      </div>
+
+      <!-- Asymmetric Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-5 reveal">
+        <!-- Large Card 1 -->
+        <div class="md:col-span-4 glass-card rounded-3xl p-7 hover-lift flex flex-col justify-between min-h-[220px] relative overflow-hidden">
+          <div class="absolute -right-8 -bottom-8 w-44 h-44 rounded-full bg-[#D4AF37]/10 blur-2xl"></div>
+          <div class="w-12 h-12 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center mb-4">
+            <i data-lucide="trees" class="w-6 h-6 text-[#D4AF37]"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl text-white mb-2" data-i18n="bento1_t">Mashinasiz hovli va 24/7 videokuzatuv</h3>
+            <p class="text-sm text-[#A0AAB8] max-w-xl" data-i18n="bento1_d">Bolalar va kattalar xavfsizligi uchun yopiq hudud, 120 dan ortiq HD kameralar, Face-ID kirish tizimi va qo'riqlash xizmati.</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="md:col-span-2 glass-card rounded-3xl p-7 hover-lift flex flex-col justify-between min-h-[220px]">
+          <div class="w-12 h-12 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center mb-4">
+            <i data-lucide="zap" class="w-6 h-6 text-[#D4AF37]"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-white mb-2" data-i18n="bento2_t">Yerosti parking + EV zaryadka</h3>
+            <p class="text-xs text-[#A0AAB8] leading-relaxed" data-i18n="bento2_d">2 qavatli issiq yerosti avtoturargoh va elektromobillar uchun tezkor quvvatlash stansiyalari.</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="md:col-span-2 glass-card rounded-3xl p-7 hover-lift flex flex-col justify-between min-h-[220px]">
+          <div class="w-12 h-12 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center mb-4">
+            <i data-lucide="graduation-cap" class="w-6 h-6 text-[#D4AF37]"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-white mb-2" data-i18n="bento3_t">Xususiy bog'cha va maktab</h3>
+            <p class="text-xs text-[#A0AAB8] leading-relaxed" data-i18n="bento3_d">Majmua hududining o'zida xalqaro standartlardagi bolalar bog'chasi va zamonaviy maktab.</p>
+          </div>
+        </div>
+
+        <!-- Large Card 4 -->
+        <div class="md:col-span-4 glass-card rounded-3xl p-7 hover-lift flex flex-col justify-between min-h-[220px] relative overflow-hidden">
+          <div class="absolute -right-8 -bottom-8 w-44 h-44 rounded-full bg-emerald-500/10 blur-2xl"></div>
+          <div class="w-12 h-12 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center mb-4">
+            <i data-lucide="dumbbell" class="w-6 h-6 text-[#D4AF37]"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-xl text-white mb-2" data-i18n="bento4_t">Fitnes-klub, sayr xiyobonlari va tijorat hududi</h3>
+            <p class="text-sm text-[#A0AAB8] max-w-xl" data-i18n="bento4_d">1-qavatda premium qahvaxonalar, supermarket, dorixona, favvorali yashil xiyobon va rezidentlar uchun yopiq fitnes-markaz.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7. SALES DEPARTMENT ("KIM SOTADI") ================= -->
+  <section id="sales" class="py-20 sm:py-24 px-4 sm:px-8 bg-gradient-to-b from-[#1B2C4E]/45 via-[#2B3762]/40 to-[#162447]/55">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <span class="text-[#D4AF37] text-xs font-bold tracking-[0.22em] uppercase" data-i18n="sales_eyebrow">KIM SOTADI</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2" data-i18n="sales_title">
+            Rasmiy sotuv bo'limi — vositachilarsiz
+          </h2>
+          <p class="text-[#A0AAB8] text-sm sm:text-base mt-2 max-w-2xl" data-i18n="sales_subtitle">
+            To'g'ridan-to'g'ri quruvchidan 0% komissiya bilan xarid qiling. Shaxsiy menejeringiz barcha bosqichlarda hamrohlik qiladi.
+          </p>
+        </div>
+        <div class="glass-panel px-4 py-2.5 rounded-xl text-xs font-semibold text-[#D4AF37] flex items-center gap-2 self-start">
+          <i data-lucide="clock" class="w-4 h-4"></i>
+          <span data-i18n="sales_hours">Har kuni: 09:00 — 20:00</span>
+        </div>
+      </div>
+
+      <!-- Leadership / CEO Card ("Hamma narsaga javobgar boshliq") -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 mb-8 border-[#D4AF37]/40 relative overflow-hidden reveal">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#D4AF37]/15 blur-3xl pointer-events-none"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+          <div class="lg:col-span-8 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#FFEA9F] via-[#D4AF37] to-[#9A6B16] p-0.5 shrink-0 shadow-[0_10px_30px_rgba(212,175,55,0.35)]">
+              <div class="w-full h-full rounded-[14px] bg-[#121721] flex items-center justify-center text-2xl sm:text-3xl font-extrabold text-[#D4AF37]">
+                SA
+              </div>
+            </div>
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[11px] font-bold text-[#D4AF37] uppercase tracking-wider mb-2">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                <span data-i18n="ceo_badge">Boshliq • Hamma narsaga shaxsan javobgar</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-white">Shohruh Alimov</h3>
+              <p class="text-sm text-[#D4AF37] font-semibold mt-0.5" data-i18n="ceo_role">«QASR DEVELOPMENT» Bosh direktori va Loyiha rahbari</p>
+              <p class="text-xs sm:text-sm text-[#A0AAB8] mt-2.5 leading-relaxed max-w-2xl" data-i18n="ceo_quote">
+                «Qurilish sifati, materiallar ishonchliligi, xonadonlarni o'z vaqtida topshirish va har bir shartnoma shaffofligi uchun shaxsan o'zim javob beraman.»
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-2.5">
+            <a href="tel:+998337261057" class="btn-gold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 tabular-nums">
+              <i data-lucide="phone-call" class="w-4 h-4"></i>
+              <span>+998 33 726 10 57</span>
+            </a>
+            <button onclick="openDirectorModal()" class="btn-outline-gold py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4 text-[#D4AF37]"></i>
+              <span data-i18n="ceo_cta">Rahbarga to'g'ridan-to'g'ri yozish</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Managers -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 reveal">
+        <!-- Manager 1: Head of Sales -->
+        <div class="glass-card rounded-2xl p-6 hover-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4 mb-3">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#D4AF37]/30 to-[#121721] border border-[#D4AF37]/40 flex items-center justify-center text-xl font-bold text-[#D4AF37] shrink-0">AS</div>
+              <div>
+                <h3 class="font-bold text-lg text-white">Azizbek Saidov</h3>
+                <p class="text-xs text-[#D4AF37] font-semibold" data-i18n="mgr1_role">Sotuv bo'limi boshlig'i</p>
+                <span class="inline-block mt-1 text-[11px] px-2 py-0.5 rounded bg-white/5 text-[#A0AAB8]">UZ / RU / EN</span>
+              </div>
+            </div>
+            <p class="text-xs text-[#A0AAB8] mb-4 leading-relaxed" data-i18n="mgr1_resp">
+              Shartnomalar, maxsus chegirmalar, narxlar va sotuv bo'limining barcha jarayonlari uchun mas'ul.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-3 border-t border-white/10">
+            <a href="https://t.me/qasr_development" target="_blank" class="py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 text-xs font-semibold flex items-center justify-center gap-1 transition-colors">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i> TG
+            </a>
+            <a href="https://wa.me/998337261057" target="_blank" class="py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 text-xs font-semibold flex items-center justify-center gap-1 transition-colors">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WA
+            </a>
+            <a href="tel:+998337261057" class="py-2 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#D4AF37] text-xs font-semibold flex items-center justify-center gap-1 transition-colors">
+              <i data-lucide="phone" class="w-3.5 h-3.5"></i> Tel
+            </a>
+          </div>
+        </div>
+
+        <!-- Manager 2 -->
+        <div class="glass-card rounded-2xl p-6 hover-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4 mb-3">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#D4AF37]/30 to-[#121721] border border-[#D4AF37]/40 flex items-center justify-center text-xl font-bold text-[#D4AF37] shrink-0">MK</div>
+              <div>
+                <h3 class="font-bold text-lg text-white">Madina Karimova</h3>
+                <p class="text-xs text-[#D4AF37] font-semibold" data-i18n="mgr2_role">Ipoteka va bo'lib to'lash eksperti</p>
+                <span class="inline-block mt-1 text-[11px] px-2 py-0.5 rounded bg-white/5 text-[#A0AAB8]">UZ / RU</span>
+              </div>
+            </div>
+            <p class="text-xs text-[#A0AAB8] mb-4 leading-relaxed" data-i18n="mgr2_resp">
+              0% muddatli to'lov, bank ipotekasi, shaxsiy to'lov jadvali va hujjatlarni rasmiylashtirish bo'yicha mas'ul.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-3 border-t border-white/10">
+            <a href="https://t.me/qasr_development" target="_blank" class="py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 text-xs font-semibold flex items-center justify-center gap-1 transition-colors">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i> TG
+            </a>
+            <a href="https://wa.me/998337261057" target="_blank" class="py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 text-xs font-semibold flex items-center justify-center gap-1 transition-colors">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WA
+            </a>
+            <a href="tel:+998337261057" class="py-2 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#D4AF37] text-xs font-semibold flex items-center justify-center gap-1 transition-colors">
+              <i data-lucide="phone" class="w-3.5 h-3.5"></i> Tel
+            </a>
+          </div>
+        </div>
+
+        <!-- Manager 3 -->
+        <div class="glass-card rounded-2xl p-6 hover-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4 mb-3">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#D4AF37]/30 to-[#121721] border border-[#D4AF37]/40 flex items-center justify-center text-xl font-bold text-[#D4AF37] shrink-0">DR</div>
+              <div>
+                <h3 class="font-bold text-lg text-white">Dilshod Rahimov</h3>
+                <p class="text-xs text-[#D4AF37] font-semibold" data-i18n="mgr3_role">Sotuvchi va VIP-menejer</p>
+                <span class="inline-block mt-1 text-[11px] px-2 py-0.5 rounded bg-white/5 text-[#A0AAB8]">UZ / RU / EN</span>
+              </div>
+            </div>
+            <p class="text-xs text-[#A0AAB8] mb-4 leading-relaxed" data-i18n="mgr3_resp">
+              Xonadon tanlash, 24 soatlik bron, jonli 3D-maket taqdimoti va qurilish maydoniga ekskursiya uchun mas'ul.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-3 border-t border-white/10">
+            <a href="https://t.me/qasr_development" target="_blank" class="py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 text-xs font-semibold flex items-center justify-center gap-1 transition-colors">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i> TG
+            </a>
+            <a href="https://wa.me/998337261057" target="_blank" class="py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 text-xs font-semibold flex items-center justify-center gap-1 transition-colors">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WA
+            </a>
+            <a href="tel:+998337261057" class="py-2 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#D4AF37] text-xs font-semibold flex items-center justify-center gap-1 transition-colors">
+              <i data-lucide="phone" class="w-3.5 h-3.5"></i> Tel
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Map + Excursion Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
+        <!-- Interactive Map -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-bold text-lg text-white" data-i18n="map_title">Joylashuv xaritasi</h3>
+              <p class="text-xs text-[#A0AAB8]" data-i18n="map_address">Toshkent sh., Yunusobod tumani, Amir Temur shoh ko'chasi, 108-uy</p>
+            </div>
+            <div class="flex gap-2 text-xs font-semibold">
+              <button onclick="focusMapPoint('office')" id="map-btn-office" class="px-3 py-1.5 rounded-lg bg-[#D4AF37] text-[#0B0E14]" data-i18n="map_office">Sotuv ofisi</button>
+              <button onclick="focusMapPoint('complex')" id="map-btn-complex" class="px-3 py-1.5 rounded-lg bg-white/10 text-white hover:bg-white/15" data-i18n="map_complex">Turar-joy majmuasi</button>
+            </div>
+          </div>
+
+          <!-- Stylized Interactive Vector Map -->
+          <div class="relative w-full aspect-[16/10] sm:aspect-[2/1] rounded-2xl overflow-hidden bg-[#0E131D] border border-white/10">
+            <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet" class="w-full h-full" id="interactive-map-svg">
+              <!-- City Grid -->
+              <rect width="800" height="400" fill="#0E131D" />
+              <path d="M0 80 H800 M0 180 H800 M0 280 H800 M140 0 V400 M320 0 V400 M520 0 V400 M680 0 V400" stroke="rgba(255,255,255,0.05)" stroke-width="2" />
+              <!-- Main Avenue -->
+              <path d="M0 220 Q 250 190, 480 210 T 800 175" stroke="#1E293B" stroke-width="18" fill="none" />
+              <path d="M0 220 Q 250 190, 480 210 T 800 175" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 6" fill="none" />
+              <path d="M360 0 L410 400" stroke="#1E293B" stroke-width="14" fill="none" />
+              <!-- Park Zone -->
+              <rect x="470" y="55" width="170" height="105" rx="18" fill="rgba(16, 185, 129, 0.08)" stroke="rgba(16, 185, 129, 0.2)" />
+              <text x="555" y="112" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="600" opacity="0.7">Yashil xiyobon</text>
+              <!-- Metro -->
+              <circle cx="210" cy="202" r="10" fill="#0B0E14" stroke="#38BDF8" stroke-width="2.5" />
+              <text x="210" y="230" text-anchor="middle" fill="#94A3B8" font-size="11">M. Bodomzor (4 min)</text>
+
+              <!-- Pin: Sales Office -->
+              <g id="map-pin-office" class="cursor-pointer" onclick="focusMapPoint('office')">
+                <circle cx="385" cy="200" r="24" fill="rgba(212,175,55,0.2)" />
+                <circle cx="385" cy="200" r="10" fill="#D4AF37" stroke="#0B0E14" stroke-width="2.5" />
+                <rect x="315" y="152" width="140" height="28" rx="8" fill="#121721" stroke="#D4AF37" stroke-width="1" />
+                <text x="385" y="170" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">QASR Sotuv Ofisi</text>
+              </g>
+
+              <!-- Pin: Complex -->
+              <g id="map-pin-complex" class="cursor-pointer" onclick="focusMapPoint('complex')">
+                <circle cx="560" cy="195" r="22" fill="rgba(16,185,129,0.2)" />
+                <circle cx="560" cy="195" r="10" fill="#10B981" stroke="#0B0E14" stroke-width="2.5" />
+                <rect x="490" y="222" width="140" height="28" rx="8" fill="#121721" stroke="#10B981" stroke-width="1" />
+                <text x="560" y="240" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Turon Residence</text>
+              </g>
+            </svg>
+            <div id="map-info-toast" class="absolute bottom-3 left-3 right-3 sm:right-auto glass-panel px-4 py-2.5 rounded-xl text-xs text-white flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#D4AF37] shrink-0"></i>
+              <span id="map-toast-text" data-i18n="map_toast_office">Sotuv ofisi: Amir Temur shoh ko'chasi, 108 (09:00–20:00)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Excursion Form -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 border-[#D4AF37]/25">
+          <div class="w-11 h-11 rounded-xl bg-[#D4AF37]/15 flex items-center justify-center mb-4">
+            <i data-lucide="coffee" class="w-5 h-5 text-[#D4AF37]"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mb-2" data-i18n="exc_title">
+            Sotuv ofisiga keling — qahva bilan mehmon qilamiz va 3D-maketni jonli ko'rsatamiz
+          </h3>
+          <p class="text-xs text-[#A0AAB8] mb-5" data-i18n="exc_sub">
+            Ekskursiyaga yoziling va maxsus chegirma sertifikatiga ega bo'ling.
+          </p>
+
+          <form id="excursion-form" onsubmit="handleExcursionSubmit(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs text-[#A0AAB8] mb-1.5" data-i18n="form_name">Ismingiz</label>
+              <input type="text" id="exc-name" required placeholder="Jamshid" class="w-full bg-[#0B0E14]/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:border-[#D4AF37] outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-[#A0AAB8] mb-1.5" data-i18n="form_phone">Telefon raqam</label>
+              <input type="tel" id="exc-phone" required value="+998 " placeholder="+998 90 123 45 67" class="w-full bg-[#0B0E14]/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:border-[#D4AF37] outline-none tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs text-[#A0AAB8] mb-1.5" data-i18n="form_time">Qulay vaqt</label>
+              <select id="exc-time" class="w-full bg-[#0B0E14]/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:border-[#D4AF37] outline-none">
+                <option value="10:00 - 12:00">10:00 — 12:00</option>
+                <option value="12:00 - 15:00">12:00 — 15:00</option>
+                <option value="15:00 - 18:00">15:00 — 18:00</option>
+                <option value="18:00 - 20:00">18:00 — 20:00</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full btn-gold py-3.5 rounded-xl text-sm font-bold" data-i18n="exc_submit">
+              Ekskursiyaga yozilish
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 8. FOOTER ================= -->
+  <footer class="bg-gradient-to-b from-[#162447]/60 to-[#0E172E]/90 border-t border-white/10 pt-14 pb-8 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <!-- Brand & Requisites -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center">
+              <span class="font-display font-bold text-[#D4AF37]">Q</span>
+            </div>
+            <div>
+              <div class="font-display font-bold text-base tracking-wider text-white">QASR DEVELOPMENT</div>
+            </div>
+          </div>
+          <p class="text-xs text-[#A0AAB8] leading-relaxed max-w-md mb-4" data-i18n="footer_req">
+            MChJ «QASR DEVELOPMENT» • STIR (INN): 309482715 • Yuridik manzil: Toshkent sh., Yunusobod tumani, Amir Temur shoh ko'chasi, 108-uy.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#D4AF37]/20 border border-white/10 flex items-center justify-center text-[#A0AAB8] hover:text-[#D4AF37] transition-colors" aria-label="Instagram">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#D4AF37]/20 border border-white/10 flex items-center justify-center text-[#A0AAB8] hover:text-[#D4AF37] transition-colors" aria-label="Telegram">
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#D4AF37]/20 border border-white/10 flex items-center justify-center text-[#A0AAB8] hover:text-[#D4AF37] transition-colors" aria-label="YouTube">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+          <h4 class="font-bold text-sm text-white mb-4" data-i18n="footer_nav">Bo'limlar</h4>
+          <ul class="space-y-2.5 text-xs text-[#A0AAB8]">
+            <li><a href="#hero" class="hover:text-[#D4AF37]" data-i18n="nav_3d">3D-maket</a></li>
+            <li><a href="#catalog" class="hover:text-[#D4AF37]" data-i18n="nav_apartments">Kvartiralar va narxlar</a></li>
+            <li><a href="#calculator" class="hover:text-[#D4AF37]" data-i18n="nav_calculator">Kalkulyator</a></li>
+            <li><a href="#developer" class="hover:text-[#D4AF37]" data-i18n="nav_developer">Quruvchi haqida</a></li>
+            <li><a href="#sales" class="hover:text-[#D4AF37]" data-i18n="nav_sales">Sotuv bo'limi</a></li>
+          </ul>
+        </div>
+
+        <!-- Contacts -->
+        <div>
+          <h4 class="font-bold text-sm text-white mb-4" data-i18n="footer_contacts">Aloqa</h4>
+          <ul class="space-y-2.5 text-xs text-[#A0AAB8]">
+            <li class="text-white font-semibold tabular-nums">+998 33 726 10 57</li>
+            <li>info@qasr-dev.uz</li>
+            <li data-i18n="sales_hours">Har kuni: 09:00 — 20:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#A0AAB8]">
+        <p data-i18n="footer_disclaimer">
+          Saytdagi narxlar, 3D-vizualizatsiyalar va rejalashtirishlar ma'lumot xarakteriga ega bo'lib, ommaviy oferta hisoblanmaydi.
+        </p>
+        <p>© 2026 QASR DEVELOPMENT</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+  <!-- 1. Apartment Detail Modal -->
+  <div id="apt-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'apt-modal')">
+    <div class="modal-content glass-card w-full max-w-3xl rounded-3xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <span id="modal-apt-badge" class="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">BLOK A • 8-QAVAT</span>
+          <h3 id="modal-apt-title" class="font-display font-bold text-2xl text-white mt-1">2 xonali kvartira — 68.4 m²</h3>
+        </div>
+        <button onclick="closeModal('apt-modal')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <!-- Large Floor Plan SVG -->
+        <div id="modal-apt-svg" class="bg-[#0B0E14] border border-white/10 rounded-2xl p-4 flex items-center justify-center min-h-[260px]"></div>
+
+        <!-- Room Dimensions & Price -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#A0AAB8] mb-3" data-i18n="modal_rooms_dim">Xonalar o'lchami</h4>
+          <div id="modal-apt-rooms" class="space-y-2 text-xs mb-5"></div>
+
+          <div class="bg-white/5 rounded-2xl p-4 mb-5 space-y-2">
+            <div class="flex justify-between text-xs text-[#A0AAB8]">
+              <span data-i18n="modal_price_sqm">1 m² narxi:</span>
+              <span id="modal-apt-sqm-price" class="text-white font-semibold tabular-nums"></span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-[#A0AAB8]" data-i18n="modal_total_price">Umumiy narx:</span>
+              <span id="modal-apt-total" class="text-xl font-extrabold text-[#D4AF37] tabular-nums"></span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <button id="modal-book-btn" class="flex-1 btn-gold py-3 rounded-xl text-xs font-bold" data-i18n="btn_book_24">24 soatga band qilish</button>
+            <button id="modal-calc-btn" class="flex-1 btn-outline-gold py-3 rounded-xl text-xs font-bold" data-i18n="btn_to_calc">Kalkulyatorda hisoblash</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Callback / Booking / Telegram Schedule Modal -->
+  <div id="lead-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'lead-modal')">
+    <div class="modal-content glass-card w-full max-w-md rounded-3xl p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#D4AF37]" id="lead-modal-eyebrow">QASR DEVELOPMENT</span>
+          <h3 id="lead-modal-title" class="font-display font-bold text-xl text-white mt-1" data-i18n="btn_callback">Qo'ng'iroq buyurtma qilish</h3>
+        </div>
+        <button onclick="closeModal('lead-modal')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="lead-modal-desc" class="text-xs text-[#A0AAB8] mb-5"></p>
+      <form onsubmit="handleLeadSubmit(event)" class="space-y-4">
+        <input type="hidden" id="lead-context" value="" />
+        <div>
+          <label class="block text-xs text-[#A0AAB8] mb-1.5" data-i18n="form_name">Ismingiz</label>
+          <input type="text" id="lead-name" required placeholder="Sardor" class="w-full bg-[#0B0E14]/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:border-[#D4AF37] outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#A0AAB8] mb-1.5" data-i18n="form_phone">Telefon raqam</label>
+          <input type="tel" id="lead-phone" required value="+998 " placeholder="+998 90 123 45 67" class="w-full bg-[#0B0E14]/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:border-[#D4AF37] outline-none tabular-nums" />
+        </div>
+        <button type="submit" class="w-full btn-gold py-3.5 rounded-xl text-sm font-bold" data-i18n="form_send">Yuborish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Document Preview Modal -->
+  <div id="doc-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'doc-modal')">
+    <div class="modal-content glass-card w-full max-w-lg rounded-3xl p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <h3 id="doc-modal-title" class="font-display font-bold text-lg text-white">Hujjat</h3>
+        <button onclick="closeModal('doc-modal')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="bg-[#0B0E14] border border-white/10 rounded-2xl p-6 text-center space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-[#D4AF37]/15 flex items-center justify-center">
+          <i data-lucide="file-check-2" class="w-7 h-7 text-[#D4AF37]"></i>
+        </div>
+        <div id="doc-modal-num" class="text-sm font-bold text-[#D4AF37]">№ 04-8821/25</div>
+        <p id="doc-modal-body" class="text-xs text-[#A0AAB8] leading-relaxed"></p>
+        <div class="pt-3 border-t border-white/10 flex justify-center gap-4 text-[11px] text-emerald-400 font-semibold">
+          <span>✓ Tasdiqlangan / Подтверждено</span>
+          <span>✓ QR-kod mavjud</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-[60] hidden glass-card border-[#D4AF37]/50 rounded-2xl px-5 py-3.5 text-sm text-white flex items-center gap-3 shadow-2xl">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+    <span id="toast-msg">Muvaffaqiyatli yuborildi!</span>
+  </div>
+
+  <!-- Main Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
